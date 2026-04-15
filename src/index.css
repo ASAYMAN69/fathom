@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Depths */
+  --color-abyss: #01060F;
+  --color-deep: #030D1E;
+  --color-midnight: #071428;
+  --color-twilight: #0A2040;
+
+  /* Bioluminescence (primary accent — data/light) */
+  --color-glow-primary: #00E8D5;
+  --color-glow-bright: #7DFFF5;
+  --color-glow-dim: #003D36;
+
+  /* Electric (secondary accent — signals/alerts) */
+  --color-signal: #2B7FFF;
+  --color-signal-dim: #0A2A5A;
+
+  /* Danger/Drama */
+  --color-threat: #FF4E1A;
+  --color-threat-dim: #3A0E05;
+
+  /* Text */
+  --color-text-primary: #E8F4F8;
+  --color-text-body: #8AAFC0;
+  --color-text-muted: #3A5A6A;
+  --color-text-data: #00E8D5;
+
+  /* Surface */
+  --color-border: rgba(0, 232, 213, 0.12);
+  --color-border-hover: rgba(0, 232, 213, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-abyss);
+  color: var(--color-text-body);
+  font-family: 'Instrument Sans', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Scan lines overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 232, 213, 0.02) 2px,
+    rgba(0, 232, 213, 0.02) 6px
+  );
+  pointer-events: none;
+  z-index: 10000;
+}
+
+/* Grain texture overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-abyss);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-glow-dim);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-glow-primary);
+}
+
+/* Typography */
+.t-display {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(4rem, 12vw, 11rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.t-headline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(1.5rem, 5vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-glow-primary);
+}
+
+.t-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.t-body {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--color-text-body);
+}
+
+.t-data {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+  color: var(--color-text-data);
+}
+
+/* Utility animations */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes sonar-ping {
+  0% { 
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% { 
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+}
+
+.page-exit {
+  opacity: 1;
+}
+
+.page-exit-active {
+  opacity: 0;
+  transition: opacity 300ms ease-in;
+}
+
+/* Glow effects */
+.glow-primary {
+  box-shadow: 0 0 40px rgba(0, 232, 213, 0.3);
+}
+
+.glow-text {
+  text-shadow: 0 0 20px rgba(0, 232, 213, 0.5);
+}
+
+.animate-fade-in {
+  opacity: 0;
+  animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Circuit board corner decorations */
+.card-glow {
+  position: relative;
+}
+
+.card-glow::before,
+.card-glow::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: var(--color-glow-primary);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.card-glow::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.card-glow::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
