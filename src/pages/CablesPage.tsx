@@ -126,13 +126,13 @@ useEffect(() => {
 
 {viewMode === 'crossSection' && (
   <>
-    {/* Cable Anatomy Information */}
+    {/* this whole section is the cable anatomy content */}
     <div className="absolute top-32 left-8 right-8 bottom-4 flex flex-col">
            <div className="flex-1 flex items-center justify-center">
         <div className="max-w-5xl w-full">
           
           <div className="grid grid-cols-2 gap-12">
-            {/* Layer Diagram */}
+            {/* showing the cable layers with pretty colors */}
             <div className="space-y-4">
               <h4 className="t-label text-[var(--color-glow-primary)] mb-6">LAYER STRUCTURE</h4>
               {[
@@ -152,13 +152,13 @@ useEffect(() => {
                   </div>
                   <div className="flex-1">
                     <p className="t-data text-sm">{layer.name}</p>
-                    <p className="t-label text-[10px] text-[var(--color-text-muted)]">{layer.thickness} • {layer.desc}</p>
+                    <p className="t-label text-[10px] text-[var(--color-text-muted)]">{layer.thickness} - {layer.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
             
-            {/* Technical Specifications */}
+            {/* random specs nobody asked for */}
             <div>
               <h4 className="t-label text-[var(--color-glow-primary)] mb-6">TECHNICAL SPECS</h4>
               <div className="space-y-4">
@@ -186,7 +186,7 @@ useEffect(() => {
             </div>
           </div>
           
-          {/* Additional Information */}
+          {/* this is the fancy text at the bottom */}
           <div className="mt-12 pt-8 border-t border-[var(--color-border)]">
             <p className="t-body text-center text-[var(--color-text-body)] leading-relaxed">
               Submarine cables are engineering marvels - a garden hose-sized bundle of glass fibers 

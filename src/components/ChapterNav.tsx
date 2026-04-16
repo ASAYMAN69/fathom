@@ -8,6 +8,7 @@ export default function ChapterNav() {
   const { currentChapter, chapterName } = useStore()
   
   const chapterIndex = chapterOrder.indexOf(currentChapter)
+  // no idea why this works but it does
   const progress = chapterIndex >= 0 ? (chapterIndex + 1) / chapterOrder.length : 0
   
   return (
