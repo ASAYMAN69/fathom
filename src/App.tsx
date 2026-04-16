@@ -30,7 +30,7 @@ const pageVariants: Variants = {
 function AnimatedRoutes() {
   const location = useLocation()
   const setCurrentChapter = useStore((state) => state.setCurrentChapter)
-  
+
   useEffect(() => {
     const path = location.pathname
     if (path === '/') setCurrentChapter('00', 'LANDING')
@@ -84,8 +84,19 @@ export default function App() {
     <BrowserRouter>
       <CustomCursor />
       <ChapterNav />
-      <DepthGauge />
-      <AnimatedRoutes />
+      <AnimatedRoutesWithDepth />
     </BrowserRouter>
+  )
+}
+
+function AnimatedRoutesWithDepth() {
+  const location = useLocation()
+  const showDepthGauge = location.pathname === '/' || location.pathname === '/descent'
+
+  return (
+    <>
+      {showDepthGauge && <DepthGauge />}
+      <AnimatedRoutes />
+    </>
   )
 }

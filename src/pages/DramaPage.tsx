@@ -85,8 +85,8 @@ function SharkAnimation({ active }: { active: boolean }) {
 
 function TerminalAnimation({ active }: { active: boolean }) {
   return (
-    <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-      <div className={`font-data text-sm p-8 bg-black border border-[var(--color-threat)] max-w-md ${active ? '' : 'opacity-30'}`}>
+    <div className="absolute inset-0 pointer-events-none flex items-start justify-end p-8">
+      <div className={`font-data text-xs p-4 bg-black border border-[var(--color-threat)] max-w-sm ${active ? '' : 'opacity-30'}`}>
         <div className="flex gap-2 mb-4">
           <div className="w-3 h-3 rounded-full bg-red-500" />
           <div className="w-3 h-3 rounded-full bg-yellow-500" />
@@ -133,26 +133,34 @@ export default function DramaPage() {
     setDepth(0)
   }, [setCurrentChapter, setDepth])
   
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowDown' || e.key === 'j') {
-        e.preventDefault()
+useEffect(() => {
+  const handleKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'ArrowDown' || e.key === 'j') {
+      e.preventDefault()
+      if (currentThreat < threats.length - 1) {
         setCurrentThreat(prev => Math.min(threats.length - 1, prev + 1))
-      } else if (e.key === 'ArrowUp' || e.key === 'k') {
-        e.preventDefault()
-        setCurrentThreat(prev => Math.max(0, prev - 1))
-      } else if (e.key === 'n' || e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault()
+      } else {
         navigate('/scale')
-      } else if (e.key === 'b') {
-        e.preventDefault()
+      }
+    } else if (e.key === 'ArrowUp' || e.key === 'k') {
+      e.preventDefault()
+      if (currentThreat > 0) {
+        setCurrentThreat(prev => Math.max(0, prev - 1))
+      } else {
         navigate('/cables')
       }
+    } else if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      navigate('/scale')
+    } else if (e.key === 'b' || e.key === 'ArrowLeft') {
+      e.preventDefault()
+      navigate('/cables')
     }
-    
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [navigate])
+  }
+
+  window.addEventListener('keydown', handleKeyDown)
+  return () => window.removeEventListener('keydown', handleKeyDown)
+}, [navigate, currentThreat])
   
   const threat = threats[currentThreat]
   const showAnimation = currentThreat > 0 && currentThreat < 5
