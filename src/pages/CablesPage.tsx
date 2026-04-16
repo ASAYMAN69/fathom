@@ -126,13 +126,13 @@ useEffect(() => {
 
 {viewMode === 'crossSection' && (
   <>
-    {/* this whole section is the cable anatomy content */}
+    {/* Cable anatomy section */}
     <div className="absolute top-32 left-8 right-8 bottom-4 flex flex-col">
            <div className="flex-1 flex items-center justify-center">
         <div className="max-w-5xl w-full">
           
           <div className="grid grid-cols-2 gap-12">
-            {/* showing the cable layers with pretty colors */}
+            {/* Cable layer structure display */}
             <div className="space-y-4">
               <h4 className="t-label text-[var(--color-glow-primary)] mb-6">LAYER STRUCTURE</h4>
               {[
@@ -158,7 +158,7 @@ useEffect(() => {
               ))}
             </div>
             
-            {/* random specs nobody asked for */}
+            {/* Technical specifications */}
             <div>
               <h4 className="t-label text-[var(--color-glow-primary)] mb-6">TECHNICAL SPECS</h4>
               <div className="space-y-4">
@@ -186,7 +186,7 @@ useEffect(() => {
             </div>
           </div>
           
-          {/* this is the fancy text at the bottom */}
+          {/* Summary text */}
           <div className="mt-12 pt-8 border-t border-[var(--color-border)]">
             <p className="t-body text-center text-[var(--color-text-body)] leading-relaxed">
               Submarine cables are engineering marvels - a garden hose-sized bundle of glass fibers 
